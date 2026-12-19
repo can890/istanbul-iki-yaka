@@ -322,3 +322,5 @@ body.cinema::after{bottom:0}
 @media(max-width:1000px) and (min-width:741px) {
  #hud.walk:not(.indoors) #greet{top:78px!important;left:172px!important}
 }
+#air #fire{color:#ffca86;background:#72331e}#air #fire[aria-pressed=true]{background:#dc5419;color:white}
+#party #pin{padding:0;height:auto;color:#85f0d4;background:transparent;border:0;user-select:text;font-variant-numeric:tabular-nums}
