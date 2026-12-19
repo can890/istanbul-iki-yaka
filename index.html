@@ -5,96 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b191d">
 <title>İstanbul · İki Yaka</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=city50">
 </head>
 <body>
 <canvas id="city" aria-label="Gezilebilir İstanbul" tabindex="0"></canvas>
-<main id="hud">
- <div class="title"><svg viewBox="0 0 64 56" class="seal"><path d="M4 47h56M8 42h48M24 41V24l-3-3h22l-3 3v17M25 18L32 5l7 13M32 5V1M22 28h20m-14 5v4m4-4v4m4-4v4M5 32l4 2 4-2m33-21 6 3 7-3m-45 1 4 2 4-2M5 52q5 3 10 0t10 0t10 0t10 0t10 0"/></svg><div><h1>İstanbul</h1><small>İKİ YAKA</small></div></div>
- <div id="cinedock">
- <div id="lightbar" class="glass"><button id="dusk" aria-controls="timeTray" aria-expanded="false">Gündüz</button><button id="pace" title="Gezinti hızı">1×</button></div>
- <div id="timeTray" class="glass" hidden></div>
- <div id="tools" class="glass">
-  <button id="chase" data-icon="camera" title="Karakter kamerası · C" aria-label="Karakter kamerası"></button>
-  <button id="listen" aria-pressed="false" data-icon="audio" title="Şehir seslerini aç" aria-label="Şehir sesleri"></button>
-  <button id="mixer" aria-controls="rack" data-icon="sliders" aria-expanded="false" title="Ses ayarları" aria-label="Ses ayarları"></button>
-  <button id="help" data-icon="info" title="Kontroller · ?" aria-label="Kontroller"></button>
-  <button id="full" data-icon="full" title="Tam ekran · F" aria-label="Tam ekran"></button>
-  <button id="hide" data-icon="eye" title="Arayüzü gizle · H" aria-label="Arayüzü gizle"></button>
- </div>
- <section id="rack" class="glass" hidden aria-label="Ses ayarları">
-  <div class="rackTitle"><div><small>SES AYARLARI</small><strong id="nowHere">Boğaz</strong></div><button id="hideRack" data-icon="x" aria-label="Ayarları kapat"></button></div>
-  <label for="fieldLevel">Ortam <output id="fieldLevelValue"></output></label>
-  <input id="fieldLevel" type="range" min="0" max="100" value="76">
-  <label for="speechLevel">Konuşmalar <output id="speechLevelValue"></output></label>
-  <input id="speechLevel" type="range" min="0" max="100" value="86">
-  <label for="fxLevel">Hareket ve efektler <output id="fxLevelValue"></output></label>
-  <input id="fxLevel" type="range" min="0" max="100" value="73">
-  <div class="captionToggle"><label><input type="checkbox" id="showCaptions">Altyazı</label><button id="enable">Sesi aç</button></div>
- </section>
- </div>
- <div id="captions" hidden></div>
- <button id="place" class="glass" title="Haritayı aç · M"><i data-icon="map"></i><span><small id="region">ÜSKÜDAR</small><strong id="location">Kız Kulesi</strong></span><i data-icon="chev"></i></button>
- <div id="modes" class="glass">
-  <button data-mode="fly"><i data-icon="fly"></i>Uçuş</button><button data-mode="walk"><i data-icon="walk"></i>Yürü</button><button data-mode="ship"><i data-icon="boat"></i>Vapur</button><button data-mode="tour"><i data-icon="play"></i>Tur</button><button data-mode="dragon"><i data-icon="dragon"></i>Ejderha</button>
- </div>
- <div id="archiveBar" class="glass" hidden>
-  <div id="suite" hidden>
-   <button data-room="dolmabahce">Muayede</button>
-   <button data-room="crystal">Kristal Merdiven</button>
-   <button data-room="gallery">Resim Müzesi</button>
-  </div>
-  <button id="openArt" hidden>9 tablo</button>
-  <button id="photoOpen">Fotoğraflar</button>
- </div>
- <button id="enter" class="glass" hidden>İçeri gir</button>
- <aside id="air" class="glass">
-  <div id="tracker"><small id="flightStatus">Hava turu</small><span id="altitude"></span></div>
-  <button id="rider" title="Kamerayı değiştir · C">Binici gözü</button>
-  <button id="vista" title="Binici görüşü · B" hidden>Dengeli</button>
-  <button id="returnTour">Kontrolü al</button>
-  <button id="choose"><span id="flightTarget">İniş noktaları</span><i data-icon="chev"></i></button>
-  <button id="land" title="En yakına kon veya kalk · Boşluk">Kon</button>
- </aside>
- <div id="meter" class="glass"><button id="prev" data-icon="prev" title="Önceki durak" aria-label="Önceki durak"></button><button id="next" data-icon="next" title="Sonraki durak" aria-label="Sonraki durak"></button></div>
- <div id="stick"><div></div></div>
- <div id="vertical"><button class="glass" id="up">+</button><button class="glass" id="down">−</button></div>
- <div id="hint"></div><div id="timeline"></div>
-</main>
-<div id="panorama" hidden><div id="pan"></div><div class="pano-credit">Galata Kulesi · 360° &nbsp; / &nbsp; Korkut Tas · Wikimedia Commons · CC BY-SA 3.0</div><button id="exitp" class="glass">3B şehre dön &nbsp; ×</button></div>
-<button id="restore" title="Menüyü göster" data-icon="eye"></button>
-<dialog id="original" aria-labelledby="caption">
- <header><div><small id="kind"></small><h2 id="caption"></h2></div><button data-icon="x" class="close" aria-label="Kapat"></button></header>
- <div id="sheet"><img id="exhibit" alt="" draggable="false"></div>
- <footer><div><a id="credit" target="_blank" rel="noopener"></a> · <a id="rights" target="_blank" rel="noopener"></a></div>
- <div class="pictureActions">
-  <button id="outPic" aria-label="Uzaklaştır">−</button><button id="ratio" title="Sıfırla"></button><button id="inPic" aria-label="Yaklaştır">+</button>
-  <button id="prevPic" data-icon="prev" aria-label="Önceki"></button><span id="ordinal"></span><button id="nextPic" data-icon="next" aria-label="Sonraki"></button>
- </div></footer>
-</dialog>
-<dialog id="landing">
- <header><div><small>İKİ YAKA &nbsp; / &nbsp; EJDERHA</small><h2>İniş noktaları</h2></div><button data-icon="x" class="close" aria-label="Kapat"></button></header>
- <div id="perches"></div>
-</dialog>
-<dialog id="panel">
- <header><div><small>İSTANBUL &nbsp; / &nbsp; İKİ YAKA</small><h2>Duraklar</h2></div><button data-icon="x" class="close" aria-label="Kapat"></button></header>
- <section><div id="chart"><svg id="map" viewBox="-1140 -1450 2240 2320"></svg></div><div id="destinations"></div></section>
- <button id="catsJump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l6 4a12 12 0 0 1 6 0l6-4-1 7c5 15-21 15-16 0ZM8 12v.4m8-.4v.4M10.5 15h3L12 16.5Z"/></svg>Kuzguncuk · Kedi Köşesi</button>
- <button id="lookout" data-icon="pano">Galata’dan gerçek 360° manzara</button>
-</dialog>
-<dialog id="manual">
- <header><h2>Nasıl gezilir?</h2><button data-icon="x" class="close" aria-label="Kapat"></button></header>
- <p>Sol alttaki konum adına dokunarak 28 duraktan birine geç. Kamera simgesiyle karakteri takip et. Saati sağ üstten seç. Hız göstergesine dokunarak yürüyüş, uçuş, vapur veya tur hızını değiştir. Sürükleyerek etrafına bak. Tekerlekle ilerle veya geri çekil. Telefonda hareket için soldaki kumandayı kullan.</p>
- <p>Kapı işaretli duraklarda İçeri gir düğmesini veya R tuşunu kullan. Aynı düğmeyle dışarı dön. Çarşılara açık kapılarından yürüyerek de girebilirsin.</p>
- <p>Hoparlörle sesi aç. Yanındaki ayar düğmesinden ortamı, konuşmaları ve efektleri ayrı kısabilir, altyazıyı açabilirsin. Yürüyüşte biraz durup etrafı dinle. Binici gözündeyken B tuşuyla bakış yüksekliğini değiştir.</p>
- <p>Ejderha Boğaz üzerinde kendiliğinden uçar. C tuşu veya Binici gözü ile eyerden bak. Dış kamera ile geri dön. Yön tuşlarıyla kontrolü al. E ve Q ile yüksel ve alçal. Tekerlekle yaklaş, sürükleyerek etrafına bak. Kon düğmesi en yakın noktayı seçer. İniş noktalarından bir hedef seçerek de uçabilirsin.</p>
- <dl><dt>K</dt><dd>Kuzguncuk’taki Kedi Köşesi’ne git</dd><dt>5 · Boşluk</dt><dd>Ejderhaya bin · Kon veya kalk</dd><dt>W A S D · Oklar</dt><dd>Hareket et</dd><dt>E · Q</dt><dd>Yüksel · Alçal</dd><dt>V · Shift</dt><dd>Hızı değiştir · Basılı tutarak koş</dd><dt>G</dt><dd>Gündüz, gün batımı, mavi saat ve gece arasında geç</dd><dt>C</dt><dd>Binici veya yaya kamerasını değiştir</dd><dt>1 · 2 · 3 · 4</dt><dd>Uç · Yürü · Vapur · Tur</dd><dt>M · H</dt><dd>Harita · Arayüz</dd><dt>Boşluk</dt><dd>Turu duraklat veya sürdür</dd></dl>
- <button id="quality">Hafif görünümü aç</button>
- <p>Dolmabahçe Sarayı’nda içeri girince Muayede Salonu, Kristal Merdiven veya Resim Müzesi’ni seç. Çerçevedeki esere dokunarak büyüt. Müzedeki dokuz eserin duvar sırası ve çerçeveleri temsilîdir. Fotoğraflar farklı yıllarda çekilmiştir. Kubbe için Antonio Cristofaro’nun fotoğrafının bir bölümü eğri yüzeyde tekrarlandı. Kristal yansımalarda aynı fotoğraf ile Julian Lupyan’ın merdiven fotoğrafından yararlanıldı. Veliahd Dairesi tavan fotoğrafları müze modelindeki panolara uyarlandı. Bu görsellerin uyarlamaları da kaynaklarındaki lisanslarla sunulur.</p>
- <details><summary>Mekân ve eser kaynakları</summary><p><a href="https://www.ktb.gov.tr/TR-96371/istanbul---dolmabahce-sarayi.html" target="_blank" rel="noopener">Dolmabahçe Sarayı</a> · <a href="https://www.millisaraylar.gov.tr/Lokasyon/11/Resim-Muzesi" target="_blank" rel="noopener">Millî Saraylar Resim Müzesi</a>. Eser ve yapı fotoğraflarının kaynakları ile lisansları her görselin altında bulunur. Fotoğraflar ilgili kaynakların kendi lisanslarında kalır. Ejderha dokuları <a href="https://www.sharetextures.com/textures/animals/reptile-skin-1" target="_blank" rel="noopener">ShareTextures</a> ve <a href="https://polyhaven.com/a/brown_leather" target="_blank" rel="noopener">Poly Haven</a> · CC0.</p><div id="credits"></div></details>
- <details><summary>Semt sesleri ve konuşmalar</summary><p>Türkçe diyaloglar bu sahne için yazıldı ve <a href="https://huggingface.co/Enpeai/enpe-ai-tts" target="_blank" rel="noopener">Enpe AI TTS</a> ile seslendirildi. Ortamlar saha kayıtları, ses efektleri ve mekâna göre değişen yapay yankıyla oluşturuldu. Kaynaklar farklı yerlerde kaydedildi. Kayıtlardan bölümler seçildi, ses seviyeleri ve geçişleri düzenlendi.</p><ul><li><a target="_blank" rel="noopener" href="https://freesound.org/people/tomhannen/sounds/698089/">Turkish Bazaar market ambient sounds</a> · tomhannen · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/tomhannen/sounds/698090/">Turkish Cafe with waves lapping</a> · tomhannen · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/gopalkoduri/sounds/195384/">kizkulesi-ambiance.aif</a> · gopalkoduri · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/inchadney/sounds/132980/">on the ferry.WAV</a> · inchadney · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/nickpursehouse/sounds/110380/">Tram passing dry xy120.wav</a> · nickpursehouse · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/freelibras/sounds/327444/">Birds Chirping on a Tree 1</a> · freelibras · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/devy32/sounds/441223/">Boat Horn.aif</a> · devy32 · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/visionear/sounds/563379/">Museum Gallery ambience soft walla calm steps edlarez.wav</a> · visionear · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/AmazingRolo/sounds/448366/">tram bell.wav</a> · AmazingRolo · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/AlienXXX/sounds/798340/">Seagull</a> · AlienXXX · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/Speziax/sounds/645329/">Crickets - Warm Summer Night - Ambient.wav</a> · Speziax · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/Colonnades/sounds/805343/">High Street Evening Traffic</a> · Colonnades · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/ragamuffin/sounds/197211/">city-night-quiet.wav</a> · ragamuffin · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/felix.blume/sounds/689711/">Parking lot ambience behind City Hall with road traffic, cars, city hum and s</a> · felix.blume · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/TeTeNoise/sounds/517678/">Seagulls</a> · TeTeNoise · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/Alcappuccino/sounds/263573/">London Museum Inside 1</a> · Alcappuccino · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/TheFieldRecordist/sounds/789044/">AMBRest_Turkish Cafe Breakfast Ambience_R Najmeddine_TheFieldRecordist</a> · TheFieldRecordist · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a target="_blank" rel="noopener" href="https://freesound.org/people/mertkarax/sounds/410342/">Istanbul Field Recording</a> · mertkarax · <a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li></ul></details>
- <details><summary>Sahne ve kaynaklar</summary><p>İki yakayı yakınlaştıran özgün bir İstanbul yorumu. Sokaklar ve mesafeler temsilîdir. İç mekânlar sanatçı yorumudur. Bazı yapılarda giriş sırasında sahne değişir.</p><p>Şehir ve kıyı sesleri için hoparlöre dokun. <a href="https://freesound.org/people/mertkarax/sounds/410342/" target="_blank" rel="noopener">Kadıköy kaydı · mertkarax</a> ve Kenney Impact Sounds · CC0. <a href="https://freesound.org/people/micmussfilm/sounds/848489/" target="_blank" rel="noopener">Small Harbor Ambiance · Micmuss Film Entertainment</a> · 52 saniyelik kesit, ses geçişleri eklendi · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p><p>Hareketler <a href="https://mocap.cs.cmu.edu/" target="_blank" rel="noopener">CMU Graphics Lab Motion Capture Database</a>, NSF EIA-0196217. Araçlar <a href="https://mint.gg/free-3d-models/collection/sedans-hatchbacks-city-cars" target="_blank" rel="noopener">Mint</a>, bitkiler <a href="https://polyhaven.com/models" target="_blank" rel="noopener">Poly Haven</a>. Yayalar <a href="https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f" target="_blank" rel="noopener">Innerscene</a> ve <a href="https://mint.gg/free-3d-models/collection/crowd-characters/realistic" target="_blank" rel="noopener">Mint</a> · CC0. Çınarlar, karakter kıyafetleri, taşlar ve gökyüzü <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, cepheler <a href="https://opengameart.org/content/free-urban-textures-buildings-apartments-shop-fronts" target="_blank" rel="noopener">OpenGameArt</a> · CC0. <a href="https://commons.wikimedia.org/wiki/File:Istanbul_360%C2%B0_Galatakulesinden_-_panoramio.jpg" target="_blank" rel="noopener">Galata panoraması</a> Korkut Tas · boyutu küçültüldü · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p></details>
-</dialog>
 <div id="loading"><p>İstanbul</p><small>İKİ YAKA</small><span></span><div id="loadtext">Şehir hazırlanıyor</div></div>
-<script type="module" src="./main.js?v=sync1"></script>
+<script type="module" src="./main.js?v=city50"></script>
 </body></html>
